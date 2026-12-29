@@ -1,0 +1,37 @@
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+
+        double mediana = varArray(52, 3, 5, 2, 1, 6);
+        
+        System.out.println(mediana);
+    }
+
+    public static double varArray(double... values){
+        int elementQuantity = values.length;
+        double mediana;
+        double sortArrey = 0;
+
+        for (int i = 0; i< values.length; i++){
+            for( int j = i + 1; j < values.length; j++){
+                if (values[i] > values[j]){
+                    sortArrey = values[i];
+                    values[i]= values[j];
+                    values[j] = sortArrey;
+                }
+            }
+        }
+        System.out.println(Arrays.toString(values));
+
+        if (values.length % 2 == 0){
+         mediana = ((values[elementQuantity / 2 - 1])+(values[elementQuantity / 2])) / 2;
+        } else {
+            mediana = values[elementQuantity / 2];
+        }
+
+        return mediana;
+    }
+
+
+} // main
