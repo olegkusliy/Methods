@@ -1,0 +1,30 @@
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a number to check");
+        int value = sc.nextInt();
+        boolean check;
+        check = checkNumber(value);
+        if (check == true){
+        System.out.println("Your number " + value + " is a Prime number");
+        }else {
+            System.out.println("Your number " + value + " is not a Prime number");
+        }
+    }
+    public static boolean checkNumber(int value){
+
+        if (value <= 1) {
+            return false;
+        }
+
+        for (int i = 2; i < value; i++){
+            if (value % i == 0) {
+                return false;
+            }
+        }
+        return true;
+        }
+
+                }
