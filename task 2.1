@@ -1,0 +1,78 @@
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] array = new int[] {4,2,6,9,11,13,18};
+        int[] result = new int[]{};
+        result = closestDigits(array);
+        System.out.println(Arrays.toString(result));
+
+    }
+    public static int[] closestDigits(int[] array){
+
+        int minDifference;
+        // убираем возможность вычитания большего числа от меньшего
+        if (array[0] > array[1]){
+            minDifference = array[0] - array[1];
+        } else {
+            minDifference = array[1] - array[0];
+        }
+        // Находим минимальную разницу между числами массива
+
+        for (int i = 0; i < array.length; i++){
+            for (int j = i +1; j< array.length; j++){
+                int difference;
+
+                if (array[i] > array[j]){
+                    difference = array[i] - array[j];
+                } else {
+                    difference = array[j] - array[i];
+                }
+                if (difference < minDifference) {
+                    minDifference = difference;
+                }}}
+
+                // Считаем количество элементов
+                int elementsCount = 0;
+
+                for (int i =0; i < array.length; i++){
+                    for (int j = i + 1; j< array.length; j++){
+                        int difference;
+
+                        if (array[i] > array[j]){
+                            difference = array[i] - array[j];
+                        } else {
+                            difference = array[j] - array[i];
+                        }
+                        if (difference == minDifference) {
+                            elementsCount = elementsCount + 2;
+                        }
+                    }
+                }
+                  // Создаемовый массив с найдеными элементами который возвращаем как результат
+                  int[] digits = new int[elementsCount];
+
+                int index = 0;
+
+                    for (int i = 0; i < array.length; i++){
+                        for (int j = i + 1; j < array.length; j++){
+                            int difference;
+
+                            if (array[i] > array[j]){
+                                difference = array[i] - array[j];
+                            } else {
+                                difference = array[j] - array[i];
+                            }
+
+                            if (difference == minDifference){
+                                digits[index] = array[i];
+                                digits[index + 1] = array[j];
+
+                                index = index + 2;
+                            }
+                        }
+                    }
+return  digits;
+
+                }            }
