@@ -1,0 +1,20 @@
+public class Main {
+    public static void main(String[] args) {
+
+        int array = maxArrayElement(20, 23, 442, 1, 6);
+
+        System.out.println(array);
+    }
+
+    public static int maxArrayElement(int... values){
+           int max = values[0];
+           for (int i = 1; i<values.length; i++){
+               if (max < values[i]) {
+                   max = values[i];
+               }
+           }
+                return max;
+    }
+
+
+} // main
